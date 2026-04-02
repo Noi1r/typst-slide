@@ -1,0 +1,12 @@
+# Typst build output
+*.pdf
+
+# macOS
+.DS_Store
+
+# Claude Code
+.claude/
+
+# Editor
+*.swp
+*~

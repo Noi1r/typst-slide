@@ -1,0 +1,54 @@
+{
+  "skill_name": "typst-slide",
+  "evals": [
+    {
+      "id": 1,
+      "prompt": "帮我用 Typst 做一个 15 分钟的讨论班 slides，主题是 KZG polynomial commitment。听众是密码学方向的研究生，熟悉椭圆曲线和双线性配对，但不了解 KZG 的具体构造。重点讲清楚 Setup、Commit、Open、Verify 四个步骤，以及 batch opening 的优化。不需要讲安全性证明的细节，放 backup slides 里就行。",
+      "expected_output": "A complete Typst file using Touying university theme, ~10-15 slides covering KZG commitment with proper math, CeTZ/Fletcher diagrams for the protocol flow, comparison table with other schemes, backup slides with security proof sketch.",
+      "files": [],
+      "assertions": [
+        {"text": "File contains correct Touying import (@preview/touying)", "type": "grep"},
+        {"text": "Uses a Touying theme (university, metropolis, etc.)", "type": "grep"},
+        {"text": "Slide count is in 10-18 range for 15min talk", "type": "manual"},
+        {"text": "Contains KZG math formulas (pairing equations, commitment expressions)", "type": "grep"},
+        {"text": "Covers all 4 phases: Setup, Commit, Open, Verify", "type": "grep"},
+        {"text": "Includes batch opening content", "type": "grep"},
+        {"text": "Has backup slides section", "type": "grep"},
+        {"text": "Has references/bibliography slide", "type": "grep"},
+        {"text": "Contains CeTZ or Fletcher diagram", "type": "grep"},
+        {"text": "No sparse slides (every slide has substantive content)", "type": "manual"}
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "我有一个 Beamer slides 的结构想转成 Typst。大概 8 张 slide，内容是 zero-knowledge proof 的基本概念介绍：1) 什么是 ZKP（Ali Baba cave analogy）2) 形式化定义（completeness, soundness, zero-knowledge）3) 一个简单的交互式协议例子（graph 3-coloring）4) 从交互到非交互（Fiat-Shamir）5) 应用场景。听众是 CS 本科生，20 分钟。请直接生成 .typ 文件。",
+      "expected_output": "A complete Typst file with ~12-15 slides covering ZKP basics, uses Touying theme, includes intuitive diagrams, proper definitions, accessible for undergrads.",
+      "files": [],
+      "assertions": [
+        {"text": "File contains correct Touying import (@preview/touying)", "type": "grep"},
+        {"text": "Covers Ali Baba cave analogy", "type": "grep"},
+        {"text": "Has formal definitions (completeness, soundness, zero-knowledge)", "type": "grep"},
+        {"text": "Includes graph 3-coloring protocol example", "type": "grep"},
+        {"text": "Covers Fiat-Shamir transform", "type": "grep"},
+        {"text": "Includes applications section", "type": "grep"},
+        {"text": "Language is accessible for undergraduates", "type": "manual"},
+        {"text": "Contains CeTZ or Fletcher diagram", "type": "grep"}
+      ]
+    },
+    {
+      "id": 3,
+      "prompt": "Review 一下这个 Typst slide 文件，帮我检查排版、内容密度和教学法方面的问题。",
+      "expected_output": "Structured review report identifying: sparse slides, missing motivation, consecutive definitions without examples, block fatigue, TODO placeholder, missing references.",
+      "files": ["/Users/wanglizheng/nosync/tools/typst-slide/test-review.typ"],
+      "assertions": [
+        {"text": "Identifies sparse slides (Overview, Applications)", "type": "manual"},
+        {"text": "Identifies missing motivation before definitions", "type": "manual"},
+        {"text": "Identifies consecutive definitions without worked example", "type": "manual"},
+        {"text": "Identifies block fatigue on Hard Problems slide (3 blocks)", "type": "manual"},
+        {"text": "Identifies TODO placeholder in author field", "type": "manual"},
+        {"text": "Identifies missing References slide", "type": "manual"},
+        {"text": "Report follows structured format with severity ratings", "type": "manual"}
+      ]
+    }
+  ]
+}
